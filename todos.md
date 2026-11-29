@@ -10,11 +10,6 @@ Each item should have a title, a description, and a list of tasks to be complete
 
 ## BOARD
 
-### 4. [docs] Update the README by:
-
-- [x] Blending the manuscript with the README "## What is the project about?" and "## Positioning" sections, and the "## Project rationalization" section, to create a coherent narrative about the project and its philosophy."
-- [ ] Writing a manuscript of the DefinIT philosophy based on the PyCon Wroclaw presentation
-
 ## BACKLOG
 
 ### 5. [devops] Github Action to deploy the package to PyPI
@@ -22,6 +17,11 @@ Each item should have a title, a description, and a list of tasks to be complete
 ### 6. [devops] Github Action to deploy the documentation to GitHub Pages
 
 ## DONE
+
+### 4. [docs] Update the README by:
+
+- [x] Blending the manuscript with the README "## What is the project about?" and "## Positioning" sections, and the "## Project rationalization" section, to create a coherent narrative about the project and its philosophy."
+- [x] Writing a manuscript of the DefinIT philosophy based on the PyCon Wroclaw presentation
 
 ### 7. [docs] Re-do the literature review and update the README with the new references
 

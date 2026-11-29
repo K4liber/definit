@@ -113,13 +113,13 @@ Many universities and organizations began to publish their own glossaries and di
 
 Terminology science studies concepts, conceptual systems and their labels (terms), in contrast to lexicography, which studies words and their meanings. 
 Its foundation is the General Theory of Terminology of Eugen Wüster [9], which treats a discipline's concepts as a structured system to which terms are then assigned. 
-Later schools — the communicative theory of terminology [10], the sociocognitive approach [11] and frame-based terminology [12] — relativized the ideal of fully crisp, context-independent concepts. DefinIT stands in the concept-first (onomasiological) tradition: the definition object is primary, while its name and aliases are labels attached to it. 
+Later schools - the communicative theory of terminology [10], the sociocognitive approach [11] and frame-based terminology [12] - relativized the ideal of fully crisp, context-independent concepts. DefinIT stands in the concept-first (onomasiological) tradition: the definition object is primary, while its name and aliases are labels attached to it. 
 The concept-first program was carried further in knowledge organization by Ingetraut Dahlberg, founding editor of the journal *Knowledge Organization*, whose concept theory and fully-faceted Information Coding Classification organize knowledge as a system of rigorously defined concept units [13].
 
 ### Philosophy of definitions
 
 The philosophy of definition distinguishes real from nominal definitions and stipulative, descriptive, explicative and ostensive definitions, and formulates two classical criteria: conservativeness (a definition should not let us establish new claims) and eliminability (the defined term should be replaceable by its definiens) [14]. 
-It has also long been observed that definitional chains cannot regress forever: ultimately they must terminate in terms that are understood directly — Russell argued that all nominal definitions "must lead ultimately to terms having only ostensive definitions" [14]. 
+It has also long been observed that definitional chains cannot regress forever: ultimately they must terminate in terms that are understood directly - Russell argued that all nominal definitions "must lead ultimately to terms having only ostensive definitions" [14]. 
 The same question resurfaces in knowledge organization, where Hjørland's review of semantic primitives and compositionality surveys candidate foundational units for knowledge organization systems - while himself remaining skeptical of the ideal of a fixed set of primitives [15]. 
 DefinIT operationalizes this regress as an explicit data structure: root definitions are such primitives, and the acyclicity constraint rules out definitional circularity by construction.
 
@@ -160,19 +160,19 @@ DefinIT generalizes the approach across disciplines and makes the dependency str
 
 ## Case study
 
-Since no such approach has been attempted before, we have started with a case study in computer science. 
+The literature review above did not reveal a glossary with such a structure, so we have attempted to create one, starting with a case study in computer science. 
 Two sources of data have been used:
 
 - "Cracking the Coding Interview" book.
 - "Leetcode" online platform (150 most common problems).
 
-The main focus of DefinIT is to create a glossary of definitions, not a dictionary, focusing on specialized terms.
+As a reminder, the main focus of DefinIT is to create a glossary of definitions, not a dictionary, focusing on specialized terms.
 Some words and phrases from these sources have been selected and defined. 
 The other words and phrases are treated as "non-definitions". Such "non-definitions" would fit into a dictionary, but do not deserve to be a part of a glossary.
 A specific criterion for selecting a term as a definition should be established more precisely.
 For now, it was based on the subjective judgment of the contributors.
 380 definitions have been selected and defined.
-In the aggregated content of all definitions, around 1700 unique, "non-definition" words have been used. 
+Taken together, the content of all definitions contains around 1700 unique, "non-definition" words. 
 On Figure 4, we can see 10 "non-definition" words with the highest number of occurrences in the content of all definitions.
 
 !['non-definition' words](./docs/img/non-def.png)  
