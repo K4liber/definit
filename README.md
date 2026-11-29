@@ -2,14 +2,14 @@
 
 ## What is the project about?
 
-*DefinIT* is a knowledge organization system (KOS) [1] whose primary objects of organization are concepts (or we can call them terms, definitions, universals or patterns). It organizes the documented, inter-subjective knowledge of a domain - the conceptual content a knowledge community (e.g. mathematicians, computer scientists) shares and communicates through its terminology - rather than anyone's personal understanding or know-how. Gathered together, such defintions can form a glossary for a field. The project aims to create a hierarchy of precise and unambiguous terminologies for knowledge fields and academic disciplines, removing ambiguity and redundancy in how concepts are defined across domains.
+*DefinIT* is a knowledge organization system (KOS) [1] whose primary objects of organization are concepts (or we can call them terms, definitions, universals or patterns). It organizes the documented, inter-subjective knowledge of a domain - the conceptual content a knowledge community (e.g. mathematicians, computer scientists) shares and communicates through its terminology - rather than anyone's personal understanding or know-how. Gathered together, such defintions can form a glossary for specific fields. The project aims to create a hierarchy of precise and unambiguous terminologies for knowledge fields and academic disciplines, removing ambiguity and redundancy in how concepts are defined across domains.
 
 Structurally, *DefinIT* is a kind of Knowledge Graph[2]: a terminology whose concepts are captured as definitions - named nodes with curated, evolvable content - structured into a directed acyclic graph (DAG). The DAG structure constrains the possible connections between definitions: the directed "is based on" relation is the only kind of connection, and it records which more fundamental concepts a definition presupposes. The most fundamental definitions (roots) form the foundation of the hierarchy and are independent of any other terms - they can be clearly described without usage of other definitions. Definition dependencies define the definition level. Over time, the DAG can be updated with more precise and better placed definitions, making the dependency structure of a field's knowledge a first-class, versioned, machine-processable artifact. It is a kind of living, systematic creation of a terminology for a specific field.
 
-The idea for DefinIT emerged from a desire to represent computer science knowledge in a structured, non-redundant way where each concept builds upon clearly defined, smaller elements. Inspired by first principles thinking, the project seeks to create a hierarchy of definitions that enables learners to progress logically from foundational ideas to advanced concepts. Picking a single definition, the descendent nodes indicate what should be firstly understood to fully understand the chosen definition. Keeping the DAG structure enforce us to build a definition on top of the more general concepts. It makes it clear how specific is the concept of our interest. Going down in the hierarchy we reach a low level definitions that are more general and fundamental. Climbing up on the DAG we learn more specific, high level concepts (see 'trie' dependencies DAG on Figure 1. as an example).
+The idea for DefinIT emerged from a desire to represent computer science knowledge in a structured, non-redundant way where each concept builds upon clearly defined, smaller elements. Inspired by first principles thinking, the project seeks to create a hierarchy of definitions that enables learners to progress logically from foundational ideas to advanced concepts. Picking a single definition, the descendent nodes indicate what should be firstly understood to fully understand the chosen definition. Keeping the DAG structure enforce us to build a definition on top of the more general concepts. It makes it clear how specific is the concept of our interest. Going down in the hierarchy we reach a low level definitions that are more general and fundamental. Climbing up on the DAG we learn more specific, high level concepts (see 'tree' dependencies DAG on Figure 1. as an example).
 
-!['trie' dependencies DAG](./docs/img/dag_definition_trie.png)  
-Figure 1. 'trie' dependencies DAG.
+!['tree' dependencies DAG](./docs/img/dag_definition_tree.png)  
+Figure 1. 'tree' dependencies DAG.
 
 ## Definition as a pattern
 
@@ -30,10 +30,10 @@ The definition name is a string that represents the concept being defined. The n
 
 ### Field
 
-Each definition belongs to exactly one *field* (e.g. `mathematics`, `computer_science`). The field is used for grouping and navigating through definitions (see the `mathematics/fundamental` DAG visualized on Figure 3. as an example).
+Each definition belongs to exactly one *field* (e.g. `mathematics`, `computer_science`). The field is used for grouping and navigating through definitions. On Figure 3, we can see a visualization of the "trie" definition's dependencies. The dependencies come from two different fields: "mathematics" and "computer_science".
 
-!['mathematics/fundamental' DAG](./docs/img/mathematics_fundamental.png)  
-Figure 3. Circular DAG visualization of `mathematics` definitions.
+!['trie' dependencies DAG](./docs/img/dag_definition_trie.png)  
+Figure 3. 'trie' dependencies DAG.
 
 ### ID
 
@@ -99,7 +99,25 @@ Pattern theory, formulated by Ulf Grenander, is a mathematical formalism for des
 
 ### Positioning
 
-Earlier efforts concentrated on nomenclature within a single field. DefinIT generalizes the approach across disciplines and makes the dependency structure between definitions itself a first-class, versioned, machine-processable artifact constrained to a single acyclic relation — the kind of theoretically grounded yet machine-processable knowledge organization system that current field-level debates call for [28].
+Earlier efforts concentrated on nomenclature within a single field. DefinIT generalizes the approach across disciplines and makes the dependency structure between definitions itself a first-class, versioned, machine-processable artifact constrained to a single acyclic relation - the kind of theoretically grounded yet machine-processable knowledge organization system that current field-level debates call for [28].
+
+## Case study
+
+Since no such a approach has been attempted before, we have started with a case study in computer science. Two sources of data have been used:
+- "Cracking the Coding Interview" book.
+- "Leetcode" online platform (150 most common problems).
+
+The main focus of DefinIT is to create a glossary of definitions, not a dictionary, and focus on specialized terms. Some words and phrases from these sources have been selected and defined. The other words and phrases are treated as "non-definitions". Such "non-definitions" would fit into a dictionary, but do not deserve to be a part of a glossary. A specific criterion for selecting a term as a definition should be established more precisly. For now, it was based on the subjective judgment of the contributors. 380 definitions have been selected and defined. In the aggregated content of all definitions, around 1700 unique, "non-definition" words have been used. On the Figure 4. we can see 10 "non-definition" words with the highest number of occurrences in the content of all definitions.
+
+!['non-definition' words](./docs/img/non-def.png)  
+Figure 4. Most common, 'non-definition' words.
+
+The created DAG contains 1783 references (edges) between defintions. The DAG has 30 levels, and a histogram showing the number of definitions per level can be seen in Figure 5.
+
+![Number of definitions per level](./docs/img/hist.png)  
+Figure 5. Number of definitions per level.
+
+A more user-friendly visualization of the DAG can be found on the website https://k4liber.github.io/definit-dsa . The website is a demo of a learning platform build on top of DefinIT. It allows to navigate through the definitions and their dependencies, and to learn the concepts in a structured way.
 
 ## Applications of DefinIT
 
