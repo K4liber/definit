@@ -6,7 +6,7 @@ DefinIT is a knowledge organization system (KOS) [1] whose primary objects of or
 It organizes the documented, inter-subjective knowledge of a domain - the conceptual content a knowledge community (e.g. mathematicians, computer scientists) shares and communicates through its terminology. 
 The project aims to create a hierarchy of precise and unambiguous terminologies for knowledge fields and academic disciplines, removing ambiguity and redundancy in how concepts are defined across domains.
 
-Structurally, DefinIT is a kind of Knowledge Graph[2]: a terminology whose concepts are captured as definitions - named nodes with curated, evolvable content - structured into a directed acyclic graph (DAG). 
+Structurally, DefinIT is a kind of Knowledge Graph [2]: a terminology whose concepts are captured as definitions - named nodes with curated, evolvable content - structured into a directed acyclic graph (DAG). 
 The DAG structure constrains the possible connections between definitions: the directed "is based on" relation is the only kind of connection, and it records which more fundamental concepts a definition presupposes. 
 The most fundamental definitions (roots) form the foundation of the hierarchy and are independent of any other terms - they can be clearly described without usage of other definitions. 
 Definition dependencies define the definition level. 
@@ -15,21 +15,21 @@ It is a kind of living, systematic creation of glossaries.
 
 The idea for DefinIT emerged from a desire to represent computer science knowledge in a structured, non-redundant way where each concept builds upon clearly defined, smaller elements. 
 Inspired by first principles thinking, the project seeks to create a hierarchy of definitions that enables learners to progress logically from foundational ideas to advanced concepts. 
-Picking a single definition, the descendent nodes indicate what should be firstly understood to fully understand the chosen definition. 
-Keeping the DAG structure enforce us to build a definition on top of the more general concepts. 
+Picking a single definition, the descendant nodes indicate what should be firstly understood to fully understand the chosen definition. 
+Keeping the DAG structure enforces us to build a definition on top of the more general concepts. 
 It makes it clear how specific is the concept of our interest. 
-Going down in the hierarchy we reach a low level definitions that are more general and fundamental. 
-Climbing up on the DAG we learn more specific, high level concepts (see 'tree' dependencies DAG on Figure 1. as an example).
+Going down in the hierarchy we reach low-level definitions that are more general and fundamental. 
+Climbing up on the DAG we learn more specific, high-level concepts (see 'tree' dependencies DAG on Figure 1 as an example).
 
 !['tree' dependencies DAG](./docs/img/dag_definition_tree.png)  
 Figure 1. 'tree' dependencies DAG.
 
 ## Definition as a pattern
 
-Definition can be a word or a phrase that represent a broad category, concept, or a specific instance/entity. 
+Definition can be a word or a phrase that represents a broad category, concept, or a specific instance/entity. 
 For instance, *car*, *list*, *human*, *country* represent *general terms*. 
-*My car*, *your todo list*, *Albert Einstein*, *Poland* are singular instances of these general terms or so called *singular terms*. 
-DefinIT mainly focus on *general terms* (or *classes*, or *universals*), but it does not entirely exclude singular terms.
+*My car*, *your todo list*, *Albert Einstein*, *Poland* are singular instances of these general terms or so-called *singular terms*. 
+DefinIT mainly focuses on *general terms* (or *classes*, or *universals*), but it does not entirely exclude singular terms.
 
 To phrase it differently, a definition describes a pattern: a recurring, recognizable set of characteristics that can be described within a specific field. 
 A helpful analogy for such patterns is Conway's Game of Life, a cellular automaton in which complex, persistent structures emerge from a small set of simple rules. 
@@ -62,9 +62,9 @@ Figure 3. 'trie' dependencies DAG.
 
 The definition name and the definition field form together a unique identifier for each definition (`definition_id = <field>/<name>`). 
 Since the field is part of the unique identifier, we can have multiple definitions with the same name but different fields e.g. "set" in mathematics and "set" in computer science may be understood differently. 
-The property "field" is introduced because of the ambiguity of the english language. 
+The property "field" is introduced because of the ambiguity of the English language. 
 Other properties can be added to avoid ambiguity. 
-Its all due to a language limitations and it is a secondary concern. 
+It's all due to language limitations and it is a secondary concern. 
 The primary concern is to recognize patterns and have a unique identifier for each definition describing a specific concept/pattern.
 
 ### Content
@@ -79,7 +79,7 @@ A definition can have multiple aliases, which are alternative names or labels fo
 
 ### [OPTIONAL] Use case
 
-An real-life example of how the definition is used in practice. 
+A real-life example of how the definition is used in practice. 
 It can be a sentence or a paragraph. 
 It should not contain any higher-level definitions. 
 It can be used to illustrate the definition's meaning and provide context for its application.
@@ -88,9 +88,9 @@ It can be used to illustrate the definition's meaning and provide context for it
 
 ### Standardized glossaries in computing
 
-In the early stages of the field, the importance of a unambiguous expert language has been highlighted. 
+In the early stages of the field, the importance of an unambiguous expert language has been highlighted. 
 In 1954, Grace Hopper, a pioneer in computer programming, wrote a "First Glossary of Programming Terminology"[5].
-She was working on first programming language to express operations using English-like statements. 
+She was working on the first programming language to express operations using English-like statements. 
 The language was later called FLOW-MATIC, originally known as B-0 (Business Language version 0). 
 She recognized the need for a standardized glossary to facilitate communication among programmers and engineers.
 This glossary was one of the first attempts to create a common language for computer science. 
@@ -127,7 +127,7 @@ DefinIT operationalizes this regress as an explicit data structure: root definit
 
 The symbol grounding problem is the problem of how the meaning of symbols can be intrinsic to a symbol system rather than "parasitic on the meanings in our heads": a dictionary followed blindly cycles endlessly from one definition to another [16]. 
 Blondin Massé, Harnad et al. formalized dictionary graphs and defined the reachable set of a vocabulary: everything that can be learned through definitions alone once a smaller kernel vocabulary is already grounded [17]. 
-DefinIT's roots play exactly the role of such a kernel[18] (which is an empty set) - they must be understandable without reference to other definitions - and every non-root definition is reachable from them along explicit "is based on" edges.
+DefinIT's roots play exactly the role of such a kernel [18] - with no additional pre-grounded vocabulary required, since the roots are self-understandable - they must be understandable without reference to other definitions - and every non-root definition is reachable from them along explicit "is based on" edges.
 
 ### Prerequisite structures in education
 
@@ -160,7 +160,7 @@ DefinIT generalizes the approach across disciplines and makes the dependency str
 
 ## Case study
 
-Since no such a approach has been attempted before, we have started with a case study in computer science. 
+Since no such approach has been attempted before, we have started with a case study in computer science. 
 Two sources of data have been used:
 
 - "Cracking the Coding Interview" book.
@@ -169,23 +169,23 @@ Two sources of data have been used:
 The main focus of DefinIT is to create a glossary of definitions, not a dictionary, focusing on specialized terms.
 Some words and phrases from these sources have been selected and defined. 
 The other words and phrases are treated as "non-definitions". Such "non-definitions" would fit into a dictionary, but do not deserve to be a part of a glossary.
-A specific criterion for selecting a term as a definition should be established more precisly.
+A specific criterion for selecting a term as a definition should be established more precisely.
 For now, it was based on the subjective judgment of the contributors.
 380 definitions have been selected and defined.
 In the aggregated content of all definitions, around 1700 unique, "non-definition" words have been used. 
-On the Figure 4. we can see 10 "non-definition" words with the highest number of occurrences in the content of all definitions.
+On Figure 4, we can see 10 "non-definition" words with the highest number of occurrences in the content of all definitions.
 
 !['non-definition' words](./docs/img/non-def.png)  
 Figure 4. Most common, 'non-definition' words.
 
-The created DAG contains 1783 references (edges) between defintions. The DAG has 30 levels. 
+The created DAG contains 1783 references (edges) between definitions. The DAG has 30 levels. 
 A histogram showing the number of definitions per level can be seen in Figure 5.
 
 ![Number of definitions per level](./docs/img/hist.png)  
 Figure 5. Number of definitions per level.
 
 A more user-friendly visualization of the DAG can be found on the website https://k4liber.github.io/definit-dsa . 
-The website is a demo of a learning platform build on top of DefinIT. 
+The website is a demo of a learning platform built on top of DefinIT. 
 It allows to navigate through the definitions and their dependencies, and to learn the concepts in a structured way.
 
 ## Applications of DefinIT
@@ -240,7 +240,7 @@ LLM-based tools can automate some part of the work.
 
 17. A. Blondin Massé, G. Chicoisne, Y. Gargouri, S. Harnad, O. Picard, O. Marcotte, "How Is Meaning Grounded in Dictionary Definitions?", TextGraphs-3 at COLING 2008, https://arxiv.org/abs/0806.3710
 
-18. Olivier Picard, Alexandre Blondin Masse, and others, "Hierarchies in Dictionary Definition Space", 2009, https://arxiv.org/abs/0911.5703v1
+18. O. Picard, A. Blondin Massé, et al., "Hierarchies in Dictionary Definition Space", 2009, https://arxiv.org/abs/0911.5703
 
 19. D. P. Ausubel, "Educational Psychology: A Cognitive View", Holt, Rinehart and Winston, 1968.
 
